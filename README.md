@@ -83,4 +83,3 @@ The code is open source under the [MIT license](LICENSE.md).
 The logo is not. The mark in `resources/js/BrandMark.tsx` and `public/favicon.svg`, also visible in the screenshots, is Khaled Nadam's personal branding, all rights reserved. Replace it if you publish your own version.
 
 The heading font, New Spirit, is not included either. It loads from the author's Adobe Fonts kit, so in your own version, change the `use.typekit.net` link in `resources/views/game.blade.php` to your own kit or remove it. Without a kit, headings use Georgia.
-# merge
