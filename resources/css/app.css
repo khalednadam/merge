@@ -36,6 +36,12 @@ button{font:inherit;color:var(--text);cursor:pointer;border:0;background:none}
 .demo{display:grid;grid-template-columns:72px auto 72px auto 72px;justify-content:start;align-items:center;gap:12px;margin-bottom:24px;color:var(--warm);font-size:21px}
 .demo .tile{aspect-ratio:1;color:var(--text);cursor:default}
 .demo>span:first-child{display:none}
+.intro footer{grid-column:1/-1;display:flex;align-items:center;color:var(--text-label);font-size:13.5px}
+.intro footer a{color:var(--text);text-underline-offset:3px}
+.intro footer a:hover{color:var(--lit)}
+.intro footer span{margin-right:8px}
+.intro footer .social{display:grid;place-items:center;width:44px;height:44px}
+.social svg{width:17px;height:17px}
 h2{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--rule);color:var(--text);font:28px/1.08 var(--serif);letter-spacing:-.015em}
 .play{min-height:100svh;display:grid;grid-template-columns:min(var(--board-width),100%);place-content:center;gap:12px;padding:20px;text-align:center}
 .chip{justify-self:center;height:28px;padding:0 12px;border-radius:999px;background:var(--warm);color:var(--on-warm);font-size:12px;line-height:28px}
