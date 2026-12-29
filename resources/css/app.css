@@ -1,0 +1,76 @@
+/* The colours are the "Midnight & Tangerine" theme. */
+:root{
+color-scheme:light dark;
+--bg:light-dark(#f6f7fa,#0a1022);
+--panel:light-dark(#fff,#121a31);
+--subtle:light-dark(#eaedf4,#1a2440);
+--off:light-dark(#d0d8e4,#273251);
+--ghost:light-dark(#aab6c9,#273251);
+--rule:light-dark(#d0d8e4,#273251);
+--rule-control:light-dark(#7f8ba3,#33405f);
+--rule-module:light-dark(#7f8ba3,#273251);
+--text:light-dark(#0c1224,#f1f3f8);
+--text-body:light-dark(#3a4359,#c3cadb);
+--text-label:light-dark(#555e74,#9aa4bc);
+--on-warm:light-dark(#0c1224,#0a1022);
+--lit:light-dark(#0a649f,#4cb8f5);
+--on-lit:light-dark(#f6f7fa,#0a1022);
+--warm:light-dark(#e86a17,#ff9a3d);
+--lattice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='1.5' fill='%23D0D8E4'/%3E%3C/svg%3E");
+--serif:'new-spirit','New Spirit',Georgia,serif;
+--ease-out:cubic-bezier(.33,1,.68,1);
+}
+@media(prefers-color-scheme:dark){:root{--lattice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='4' cy='4' r='1.5' fill='%23273251'/%3E%3C/svg%3E")}}
+*{box-sizing:border-box;min-width:0;font-weight:400}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text-body);font:15.5px/1.55 'Instrument Sans',sans-serif;font-synthesis:none;font-kerning:normal;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--lit);color:var(--on-lit)}
+h1{margin:0 0 16px;color:var(--text);font-family:var(--serif);font-size:clamp(40px,5.6vw,64px);line-height:1.02;letter-spacing:-.032em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:var(--text);cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:clamp(20px,4vw,48px);color:var(--text);font:23px/1 var(--serif)}
+.brand svg{height:24px;aspect-ratio:104/72}
+.brand::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--warm)}
+.intro{max-width:1080px;min-height:100svh;margin:auto;padding:clamp(20px,4vw,48px) clamp(20px,5vw,64px);display:grid;gap:32px clamp(32px,6vw,72px);align-content:start}
+.intro .primary{margin-top:28px;width:100%;max-width:480px}
+.demo{display:grid;grid-template-columns:72px auto 72px auto 72px;justify-content:start;align-items:center;gap:12px;margin-bottom:24px;color:var(--warm);font-size:21px}
+.demo .tile{aspect-ratio:1;color:var(--text);cursor:default}
+.demo>span:first-child{display:none}
+h2{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--rule);color:var(--text);font:28px/1.08 var(--serif);letter-spacing:-.015em}
+.play{min-height:100svh;display:grid;grid-template-columns:min(var(--board-width),100%);place-content:center;gap:12px;padding:20px;text-align:center}
+.chip{justify-self:center;height:28px;padding:0 12px;border-radius:999px;background:var(--warm);color:var(--on-warm);font-size:12px;line-height:28px}
+.time{color:var(--text);font-size:32px;line-height:1.2;font-variant-numeric:tabular-nums}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+/* Buttons are sized in cqi, so they scale with the board or column they sit in. */
+.controls,.intro header{container-type:inline-size}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+.controls p{flex-basis:100%}
+.controls button,.primary{flex:1;min-height:clamp(44px,14cqi,60px);padding:0 clamp(6px,3cqi,16px);font-size:clamp(13px,4.2cqi,17px);white-space:nowrap;border-radius:999px;border:1px solid var(--rule-control);color:var(--text)}
+.controls button:hover{border-color:var(--text)}
+.controls button:disabled{opacity:.5;pointer-events:none}
+.controls .primary,.primary{background:var(--warm);border-color:var(--warm);color:var(--on-warm)}
+.controls .primary:hover,.primary:hover{background:color-mix(in srgb,var(--warm) 88%,var(--on-warm));border-color:transparent}
+#board{position:relative;display:grid;gap:10px;padding:16px;border:1px solid var(--rule-module);background:var(--panel) var(--lattice)}
+#board>.tile,#board>.gap{aspect-ratio:1}
+.tile{container-type:inline-size;position:relative;display:block;padding:0;border:1px solid var(--text-label);background:var(--bg);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.numeral{position:absolute;inset:0 0 44%;display:grid;place-items:center;font-size:42cqw;line-height:1;font-variant-numeric:tabular-nums}
+.meter{position:absolute;inset:auto 6% 6%;width:88%;fill:none;stroke-linecap:round;stroke:var(--off);stroke-width:.55}
+.meter .lit{stroke:var(--lit);stroke-width:.76}
+.stuck .meter .lit{stroke:var(--text-label)}
+.wildcard{border-radius:50%;border-color:var(--lit);background:var(--lit);color:var(--on-lit)}
+.wildcard .numeral{inset:0;font-size:36cqw}
+.hint-from{outline:2px solid var(--warm);outline-offset:2px}
+.hint-to{outline:2px dashed var(--warm);outline-offset:2px}
+.swiping{z-index:2;cursor:grabbing}
+.win-display{position:absolute;inset:0;width:100%;height:100%;background:var(--panel)}
+#status{min-height:3.1em;color:var(--text)}
+ul{margin:4px 0 0;padding-left:18px}
+li{margin-bottom:8px}
+li::marker{color:var(--lit)}
+@media(prefers-reduced-motion:no-preference){
+.win-display{animation:appear .3s .3s var(--ease-out) backwards}
+@keyframes appear{from{opacity:0}}
+}
+@media(min-width:680px){.intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;align-items:center}.intro .primary{max-width:280px}}
+/* A canvas cannot read light-dark() variables, so WinDisplay reads its four dot colours from these zero-width borders. */
+.win-display{border:0 solid;border-color:var(--warm) var(--text-label) var(--ghost) var(--off)}
